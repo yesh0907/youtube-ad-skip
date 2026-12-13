@@ -1,21 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<title>Sponsor Skip</title>
-<style>
-  body { margin: 0; width: 272px; padding: 20px; font: 14px/1.5 system-ui;
-    background: #101820; color: #f8fafc; color-scheme: dark; }
-  h1 { font-size: 19px; margin: 0; }
-  p { color: #7dd3fc; margin: 4px 0 16px; }
-  label { display: flex; align-items: center; justify-content: space-between;
-    border-top: 1px solid #334155; padding: 16px 0 6px; font-weight: 600; cursor: pointer; }
-  input { width: 18px; height: 18px; accent-color: #7dd3fc; cursor: pointer; }
-  small { display: block; color: #cbd5e1; font-size: 13px; }
-  a { color: inherit; }
-</style>
-<h1>Sponsor Skip</h1>
-<p role="status">Checking video…</p>
-<label>Skip automatically <input type="checkbox" disabled></label>
-<small>With this off, click <b>Skip sponsor</b> in the player. Timestamps come from <a href="https://sponsor.ajay.app/" target="_blank" rel="noopener">SponsorBlock</a>.</small>
-<script src="popup.js"></script>
+<head>
+  <meta charset="utf-8">
+  <title>Sponsor Skip</title>
+  <style>
+    :root { color-scheme: light dark; --muted: #888; --line: rgba(128,128,128,.25); --accent: #3ea6ff; }
+    * { box-sizing: border-box; }
+    body { width: 320px; margin: 0; font: 13px/1.4 system-ui, sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 15px; margin: 0; }
+    section { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    section:last-child { border-bottom: 0; }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    select, input[type=number] { font: inherit; padding: 2px 4px; }
+    input[type=number] { width: 60px; }
+    .muted { color: var(--muted); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li button { all: unset; cursor: pointer; color: var(--accent); }
+    li button:hover { text-decoration: underline; }
+    .stats { display: flex; gap: 24px; }
+    .stats b { display: block; font-size: 18px; }
+    .disabled section.dim { opacity: .45; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sponsor Skip</h1>
+    <label class="row"><input type="checkbox" id="enabled"> On</label>
+  </header>
+
+  <section>
+    <h2>This video</h2>
+    <div id="status" class="muted">Open a YouTube video to see its segments.</div>
+    <ul id="segments"></ul>
+  </section>
+
+  <section class="dim">
+    <h2>Categories</h2>
+    <div id="categories"></div>
+  </section>
+
+  <section class="dim">
+    <h2>Options</h2>
+    <label class="row">Use “Sponsor” chapters when no data <input type="checkbox" id="useChapters"></label>
+    <label class="row">Show segments on progress bar <input type="checkbox" id="showMarkers"></label>
+    <label class="row">Shortcut jump (seconds) <input type="number" id="skipAheadSeconds" min="5" max="600" step="5"></label>
+    <div class="muted" id="shortcut"></div>
+  </section>
+
+  <section>
+    <h2>Stats</h2>
+    <div class="stats">
+      <div><b id="skips">0</b><span class="muted">segments skipped</span></div>
+      <div><b id="saved">0:00</b><span class="muted">time saved</span></div>
+    </div>
+  </section>
+
+  <script src="lib/segments.js"></script>
+  <script src="popup.js"></script>
+</body>
 </html>

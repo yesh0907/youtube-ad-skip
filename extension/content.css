@@ -1,0 +1,70 @@
+.ss-skip-button {
+  position: absolute;
+  right: 16px;
+  bottom: 84px;
+  z-index: 70;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font: 500 14px/1.2 Roboto, Arial, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.ss-skip-button.ss-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.ss-skip-button:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: #fff;
+}
+
+.ss-toast {
+  position: absolute;
+  left: 16px;
+  bottom: 84px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font: 400 13px/1.2 Roboto, Arial, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.ss-toast.ss-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ss-toast button {
+  border: 0;
+  background: none;
+  color: #3ea6ff;
+  font: 500 13px/1 Roboto, Arial, sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.ss-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+.ss-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: 0.85;
+}

@@ -2,14 +2,37 @@
   "manifest_version": 3,
   "name": "Sponsor Skip for YouTube",
   "version": "1.0.0",
-  "description": "Skip creator sponsorships on YouTube with one click or automatically using SponsorBlock timestamps.",
+  "description": "Skip sponsored segments and ad reads inside YouTube videos.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
   "permissions": ["storage"],
   "host_permissions": ["https://sponsor.ajay.app/*"],
-  "background": { "service_worker": "worker.js" },
-  "icons": { "16": "16.png", "48": "48.png", "128": "128.png" },
-  "action": { "default_popup": "popup.html" },
-  "content_scripts": [{
-    "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
-    "js": ["player.js"]
-  }]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["lib/segments.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sponsor Skip",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "commands": {
+    "skip-ahead": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Skip the current sponsor segment (or jump ahead)"
+    }
+  }
 }

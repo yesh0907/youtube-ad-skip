@@ -1,27 +1,63 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # Sponsor Skip for YouTube
 
-Skip creator-read sponsorships on desktop YouTube watch pages. The extension uses community timestamps from [SponsorBlock](https://sponsor.ajay.app/). It leaves YouTube's own ads alone.
+A Chrome extension (Manifest V3) that skips the sponsored segments **inside**
+YouTube videos — the "this video is brought to you by…" ad reads — not
+YouTube's own ads.
 
-## Install in Chrome
+## Install
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and select the **extension** folder containing the manifest. If using the ZIP, extract it first.
-3. Refresh any open YouTube tabs. Keep the folder in place while the extension is installed.
+2. Click **Load unpacked** and pick the `extension/` folder.
+3. Open any YouTube video. Known sponsor segments show up as green marks on
+   the progress bar and are skipped automatically.
 
-## Use
+## How it finds sponsor segments
 
-Click **Skip sponsor** in the video player during a reported sponsorship. The countdown shows how much time you can skip. Click **Undo** within six seconds to return to where you skipped.
+1. **SponsorBlock** (primary). Segment timestamps come from the community-run
+   [SponsorBlock](https://sponsor.ajay.app) database. The lookup is
+   privacy-preserving: only the first 4 hex characters of the video id's
+   SHA-256 hash are sent, and the matching video is picked locally from the
+   response. Results are cached for an hour per browser session.
+2. **Video chapters** (fallback). If SponsorBlock has nothing for a video,
+   chapters titled things like "Sponsor", "Ad read", or "Thanks to our
+   sponsor" are treated as sponsor segments. You can turn this off in the popup.
 
-Open **Sponsor Skip** in Chrome's Extensions menu to check the current video's coverage or turn on **Skip automatically**. After Undo, automatic skipping waits until you leave that segment.
+## Using it
 
-Only reported sponsor segments are supported. Unmarked promotions, self-promotion, intros, Shorts, and embedded players are outside the current scope. If a lookup fails, refresh the video to retry.
+- **Auto skip**: the player jumps past the segment, and a toast at the
+  bottom left offers **Undo** if you want to watch it.
+- **Show button**: a "Skip sponsor ▸▸" button appears while the segment plays.
+- **Keyboard shortcut** `Alt+Shift+S`: skips the segment you're in, or jumps
+  ahead 30 seconds (adjustable) if you're not in one. This is handy for ad reads
+  nobody has submitted yet. Change the key at `chrome://extensions/shortcuts`.
+- **Popup**: turn skipping on or off, set what each category does (auto skip /
+  show button / ignore), see this video's segments (click one to jump to it),
+  and see how much time you've saved.
 
-## Privacy
+Default behaviour: sponsors are auto-skipped. Self-promotion and
+"like & subscribe" reminders show a button. Intros, outros, recaps, filler and
+non-music sections are ignored until you enable them.
 
-For each watch page the extension sends SponsorBlock the first four hexadecimal characters of the video ID's SHA-256 hash and the sponsor category. It matches the full ID locally. SponsorBlock can see your IP address and the hash prefix. The automatic skipping preference is stored locally.
+YouTube's own ads are left alone: nothing happens while the player is in ad
+mode.
 
-## Development
+## Layout
 
-No build step is required. Run `node --test` with Node.js 22 or newer for the lookup tests. After edits, reload the extension in Chrome and refresh the YouTube tab.
+```
+extension/
+  manifest.json
+  background.js     service worker: SponsorBlock lookup, cache, stats, shortcut
+  content.js        runs on youtube.com: watches the player, skips, draws UI
+  content.css       skip button, toast, progress-bar markers
+  popup.html/.js    settings + current video + stats
+  lib/segments.js   shared pure logic (parsing, filtering, merging)
+  icons/
+tests/
+  segments.test.js
+```
+
+## Tests
+
+```
+npm test        # node --test tests/
+```
