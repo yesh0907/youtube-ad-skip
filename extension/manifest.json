@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Sponsor Skip for YouTube",
+  "version": "1.0.0",
+  "description": "Skip creator sponsorships on YouTube with one click or automatically using SponsorBlock timestamps.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://sponsor.ajay.app/*"],
+  "background": { "service_worker": "worker.js" },
+  "icons": { "16": "16.png", "48": "48.png", "128": "128.png" },
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+    "js": ["player.js"]
+  }]
+}
